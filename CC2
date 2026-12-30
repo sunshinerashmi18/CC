@@ -1,0 +1,526 @@
+DLL
+=============================================
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    struct node *prev;
+    int data;
+    struct node *next;
+};
+
+typedef struct node *NODEPTR;
+
+NODEPTR getnode()
+{
+    NODEPTR newnode;
+    newnode = (NODEPTR)malloc(sizeof(struct node));
+
+    if (newnode == NULL)
+    {
+        printf("Insufficient memory\n");
+        exit(0);
+    }
+
+    printf("Enter data: ");
+    scanf("%d", &newnode->data);
+
+    newnode->prev = NULL;
+    newnode->next = NULL;
+
+    return newnode;
+}
+
+NODEPTR insert_front(NODEPTR first)
+{
+    NODEPTR newnode;
+    newnode = getnode();
+
+    if (first == NULL)
+    {
+        first = newnode;
+    }
+    else
+    {
+        newnode->next = first;
+        first->prev = newnode;
+        first = newnode;
+    }
+
+    return first;
+}
+
+NODEPTR delete_rear(NODEPTR first)
+{
+    NODEPTR temp;
+
+    if (first == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else
+    {
+        temp = first;
+
+        if (temp->next == NULL)
+        {
+            printf("Deleted element: %d\n", temp->data);
+            free(temp);
+            first = NULL;
+        }
+        else
+        {
+            while (temp->next != NULL)
+            {
+                temp = temp->next;
+            }
+
+            printf("Deleted element: %d\n", temp->data);
+            temp->prev->next = NULL;
+            free(temp);
+        }
+    }
+
+    return first;
+}
+
+void display(NODEPTR first)
+{
+    NODEPTR temp;
+
+    if (first == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else
+    {
+        temp = first;
+
+        while (temp != NULL)
+        {
+            printf("%d ", temp->data);
+            temp = temp->next;
+        }
+
+        printf("\n");
+    }
+}
+
+int main()
+{
+    NODEPTR first = NULL;
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- DOUBLY LINKED LIST ---\n");
+        printf("1. Insert Front\n");
+        printf("2. Delete Rear\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                first = insert_front(first);
+                break;
+
+            case 2:
+                first = delete_rear(first);
+                break;
+
+            case 3:
+                display(first);
+                break;
+
+            case 4:
+                exit(0);
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+================================================
+DLL
+=============================================
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    struct node *prev;
+    int data;
+    struct node *next;
+};
+
+typedef struct node *NODEPTR;
+
+NODEPTR getnode()
+{
+    NODEPTR newnode;
+    newnode = (NODEPTR)malloc(sizeof(struct node));
+
+    if (newnode == NULL)
+    {
+        printf("Insufficient memory\n");
+        exit(0);
+    }
+
+    printf("Enter data: ");
+    scanf("%d", &newnode->data);
+
+    newnode->prev = NULL;
+    newnode->next = NULL;
+
+    return newnode;
+}
+
+NODEPTR insert_rear(NODEPTR first)
+{
+    NODEPTR newnode, temp;
+    newnode = getnode();
+
+    if (first == NULL)
+    {
+        first = newnode;
+    }
+    else
+    {
+        temp = first;
+
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = newnode;
+        newnode->prev = temp;
+    }
+
+    return first;
+}
+
+NODEPTR delete_front(NODEPTR first)
+{
+    NODEPTR temp;
+
+    if (first == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else
+    {
+        temp = first;
+        first = first->next;
+
+        if (first != NULL)
+        {
+            first->prev = NULL;
+        }
+
+        printf("Deleted element: %d\n", temp->data);
+        free(temp);
+    }
+
+    return first;
+}
+
+void display(NODEPTR first)
+{
+    NODEPTR temp;
+
+    if (first == NULL)
+    {
+        printf("List is empty\n");
+    }
+    else
+    {
+        temp = first;
+
+        while (temp != NULL)
+        {
+            printf("%d ", temp->data);
+            temp = temp->next;
+        }
+
+        printf("\n");
+    }
+}
+
+int main()
+{
+    NODEPTR first = NULL;
+    int choice;
+
+    while (1)
+    {
+        printf("\n--- DOUBLY LINKED LIST ---\n");
+        printf("1. Insert Rear\n");
+        printf("2. Delete Front\n");
+        printf("3. Display\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                first = insert_rear(first);
+                break;
+
+            case 2:
+                first = delete_front(first);
+                break;
+
+            case 3:
+                display(first);
+                break;
+
+            case 4:
+                exit(0);
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+====================================================
+SLL
+
+#include <stdio.h>
+#include <stdlib.h>
+struct NODE
+{
+    int info;
+    struct NODE *next;
+};
+
+typedef struct NODE *node;
+
+node getnode()
+{
+    node x;
+    x = (node)malloc (sizeof(struct NODE));
+    if (x == NULL)
+    {
+        printf("\nINSUFFICIENT MEMORY\n");
+        exit (0);
+    }
+    return x;
+}
+
+node insertfront(node first, int ele)
+{
+    node temp;
+    temp = getnode();
+    temp->info = ele;
+    temp->next = first;
+    return temp;
+}
+
+node deleterear(node first)
+{
+    node cur, prev;
+    if (first == NULL)
+    {
+        printf("\nLIST EMPTY\n");
+        return first;
+    }
+    if (first->next == NULL)
+    {
+        printf("\nDeleted Element = %d\n", first->info);
+        free(first);
+        return NULL;
+    }
+    cur = first;
+    prev = NULL;
+    while (cur->next != NULL)
+    {
+        prev = cur;
+        cur = cur->next;
+    }
+    printf("\nDeleted Element = %d\n", cur->info);
+    prev->next = NULL;
+    free(cur);
+    return first;
+}
+
+void display(node first)
+{
+    node temp;
+    int count = 0;
+    if (first == NULL)
+    {
+        printf("\nLIST EMPTY");
+        return;
+    }
+    temp = first;
+    printf("\nSLL Contents:\n");
+    while (temp != NULL)
+    {
+        printf(" %d    ", temp->info);
+        temp = temp->next;
+        count++;
+    }
+    printf("\nNumber of nodes = %d\n", count);
+}
+
+int main()
+{
+    node first;
+    int ele, ch;
+    first = NULL;
+    printf("\n SINGLY LINKED LIST");
+    for (;;)
+    {
+        printf("\n1. Insert Front");
+        printf("\n2. Delete Rear");
+        printf("\n3. Display");
+        printf("\n4. Exit");
+        printf("\nEnter Choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1:
+                printf("\nEnter Element: ");
+                scanf("%d", &ele);
+                first = insertfront(first, ele);
+                break;
+            case 2:
+                first = deleterear(first);
+                break;
+            case 3:
+                display(first);
+                break;
+            case 4:
+                exit(0);
+            default:
+                printf("\nINVALID CHOICE\n");
+        }
+    }
+    return 0;
+}
+=====================================================
+#include <stdio.h>
+#include <stdlib.h>
+struct NODE
+{
+    int info;
+    struct NODE *next;
+};
+
+typedef struct NODE *node;
+
+node getnode()
+{
+    node x;
+    x = (node)malloc (sizeof(struct NODE));
+    if (x == NULL)
+    {
+        printf("\nINSUFFICIENT MEMORY\n");
+        exit (0);
+    }
+    return x;
+}
+
+node insertrear(node first, int ele)
+{
+    node temp, cur;
+    temp = getnode();
+    temp->info = ele;
+    temp->next = NULL;
+    if (first == NULL)
+    {
+        return temp;
+    }
+    cur = first;
+    while (cur->next != NULL)
+    {
+        cur = cur->next;
+    }
+    cur->next = temp;
+    return first;
+}
+
+node deletefront(node first)
+{
+    node temp;
+    if (first == NULL)
+    {
+        printf("\nLIST EMPTY\n");
+        return first;
+    }
+    temp = first;
+    first = first->next;
+    printf("\nDeleted Element = %d\n", temp->info);
+    free(temp);
+    return first;
+}
+
+void display(node first)
+{
+    node temp;
+    int count = 0;
+    if (first == NULL)
+    {
+        printf("\nLIST EMPTY");
+        return;
+    }
+    temp = first;
+    printf("\nSLL Contents:\n");
+    while (temp != NULL)
+    {
+        printf(" %d    ", temp->info);
+        temp = temp->next;
+        count++;
+    }
+    printf("\nNumber of nodes = %d\n", count);
+}
+
+int main()
+{
+    node first;
+    int ele, ch;
+    first = NULL;
+    printf("\n SINGLY LINKED LIST");
+    for (;;)
+    {
+        printf("\n1. Insert Rear");
+        printf("\n2. Delete Front");
+        printf("\n3. Display");
+        printf("\n4. Exit");
+        printf("\nEnter Choice: ");
+        scanf("%d", &ch);
+        switch (ch)
+        {
+            case 1:
+                printf("\nEnter Element: ");
+                scanf("%d", &ele);
+                first = insertrear(first, ele);
+                break;
+            case 2:
+                first = deletefront(first);
+                break;
+            case 3:
+                display(first);
+                break;
+            case 4:
+                exit(0);
+            default:
+                printf("\nINVALID CHOICE\n");
+        }
+    }
+    return 0;
+}
+========================================================
